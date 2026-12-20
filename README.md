@@ -31,6 +31,7 @@ Everything for the submission is in the [`docs`](docs) folder:
 | Document | File |
 |---|---|
 | Project report (22 pages) | [PDF](docs/report/UHS-OS-Report.pdf) · [Word](docs/report/UHS-OS-Report.docx) |
+| Documentary video (5 minutes, narrated, with captions) | [MP4](docs/video/UHS-OS-Documentary.mp4) · [subtitles](docs/video/UHS-OS-Documentary.srt) |
 | Presentation (20 slides with speaker notes) | [PowerPoint](docs/presentation/UHS-OS-Presentation.pptx) · [PDF](docs/presentation/UHS-OS-Presentation.pdf) |
 | Documentation and user guide | this README (sections 1 to 7) and the "User guide" chapter of the report |
 | Screenshots | [`docs/screenshots`](docs/screenshots) |

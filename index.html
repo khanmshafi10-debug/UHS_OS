@@ -20,6 +20,7 @@
 <header class="nav" id="top">
   <a class="brand" href="#top" aria-label="UHS OS home"><img src="app/icon.svg" alt="" width="34" height="34"><span>UHS OS</span></a>
   <nav aria-label="Sections">
+    <a href="#film">Documentary</a>
     <a href="#parts">Project</a>
     <a href="#demo">Live demo</a>
     <a href="#concepts">OS concepts</a>
@@ -56,6 +57,18 @@
       <div><b>19</b><span>system calls</span></div>
       <div><b>46</b><span>Terminal commands</span></div>
       <div><b>63/63</b><span>kernel tests passing</span></div>
+    </div>
+  </section>
+
+  <section class="film" id="film">
+    <div class="wrap film-grid">
+      <div>
+        <p class="eyebrow">Documentary · 5 minutes</p>
+        <h2>The story of UHS OS</h2>
+        <p class="lead">How we built an Android-style operating system from the kernel up: the idea, the three parts of the project, and UHS OS running live.</p>
+        <div class="actions"><a class="btn" href="docs/video/UHS-OS-Documentary.mp4" download>Download the video (MP4)</a><a class="btn ghost-dark" href="docs/video/UHS-OS-Documentary.srt" download>Subtitles (SRT)</a></div>
+      </div>
+      <video class="film-video" controls preload="metadata" poster="docs/video/poster.jpg" src="docs/video/UHS-OS-Documentary.mp4"></video>
     </div>
   </section>
 
@@ -186,11 +199,12 @@
       <div class="dl-main">
         <div>
           <h3>The whole project</h3>
-          <p>UHS OS source code, tests, the report, the presentation and all screenshots in one ZIP file.</p>
+          <p>UHS OS source code, tests, the report, the presentation, the documentary and all screenshots in one ZIP file.</p>
         </div>
         <a class="btn" href="https://github.com/khanmshafi10-debug/UHS_OS/archive/refs/heads/main.zip" download>Download .zip</a>
       </div>
       <div class="dl-grid">
+        <a class="dl" href="docs/video/UHS-OS-Documentary.mp4" download><span class="ext vid">MP4</span><b>Documentary video</b><small>5 minutes · narrated, with captions</small></a>
         <a class="dl" href="docs/report/UHS-OS-Report.pdf" download><span class="ext pdf">PDF</span><b>Project report</b><small>22 pages · 1.2 MB</small></a>
         <a class="dl" href="docs/report/UHS-OS-Report.docx" download><span class="ext doc">DOCX</span><b>Project report (Word)</b><small>Editable · 0.9 MB</small></a>
         <a class="dl" href="docs/presentation/UHS-OS-Presentation.pptx" download><span class="ext ppt">PPTX</span><b>Presentation</b><small>20 slides with speaker notes · 4.7 MB</small></a>
