@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>UHS OS</title>
+<meta name="claude:search" content="UHS OS is an Android-style phone operating system that runs in the browser, built as an operating systems course project. It looks like a modern Material You phone with gesture navigation, quick settings, an app drawer, a lock screen with PIN, wallpapers with matching colours and a Settings app, and every app runs as a process on a simulated kernel with a CPU scheduler, paging memory, a file system and interrupts. Labs show CPU scheduling Gantt charts, page replacement, Banker's algorithm, semaphores, dining philosophers and disk scheduling. Similar to an OS simulator or an Android phone mock-up.">
+<meta name="theme-color" content="#062b30">
+<meta name="description" content="UHS OS: an Android-style operating system simulator for learning OS concepts.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Roboto+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="css/os.css">
+</head>
+<body>
+<main class="stage">
+  <section class="intro" aria-label="About UHS OS">
+    <div class="brand" id="brandLogo"></div>
+    <h1>UHS OS</h1>
+    <p class="lede">An Android-style operating system with its own kernel. Every app is a real process: the scheduler shares the CPU between them, the memory manager pages them in and out, and your files live on a virtual disk.</p>
+    <ul class="howto">
+      <li><b>Home</b> swipe up from the bar at the bottom (or tap it)</li>
+      <li><b>Recent apps</b> swipe up and hold</li>
+      <li><b>Back</b> swipe in from the left or right edge, or press Esc</li>
+      <li><b>Quick settings</b> pull down from the top</li>
+      <li><b>Screen off</b> the button on the side of the phone</li>
+    </ul>
+    <div class="concepts">
+      <button data-open="taskmgr"><b>Processes and interrupts</b><span>Task Manager</span></button>
+      <button data-open="schedlab"><b>CPU scheduling</b><span>Scheduler lab</span></button>
+      <button data-open="memlab"><b>Memory and paging</b><span>Memory lab</span></button>
+      <button data-open="files"><b>File system</b><span>Files</span></button>
+      <button data-open="sync"><b>Synchronization</b><span>Sync lab</span></button>
+      <button data-open="deadlock"><b>Deadlock avoidance</b><span>Banker's lab</span></button>
+      <button data-open="disk"><b>Disk scheduling</b><span>Disk lab</span></button>
+      <button data-open="terminal"><b>System calls and shell</b><span>Terminal</span></button>
+    </div>
+  </section>
+
+  <div class="device" id="device">
+    <button class="hw power" id="hwPower" aria-label="Power button: screen off or on"></button>
+    <span class="hw vol" aria-hidden="true"></span>
+    <div class="bezel">
+      <div class="screen" id="screen" data-mode="off" data-nav="gesture" data-scheme="light">
+        <div class="wall" id="wall"></div>
+        <div class="cam" aria-hidden="true"></div>
+
+        <header class="status" id="status">
+          <span class="sb-l"><span class="sb-time" id="sbTime">12:00</span><span class="sb-notes" id="sbNotes"></span><span class="sb-cpu" id="sbCpu"></span></span>
+          <span class="sb-r" id="sbIcons"></span>
+        </header>
+
+        <div class="layer boot" id="boot">
+          <div class="boot-logo" id="bootLogo"></div>
+          <div class="boot-name">UHS OS</div>
+          <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <pre class="boot-log" id="bootLog"></pre>
+          <div class="boot-foot">Powered by uhs-kernel</div>
+        </div>
+
+        <div class="layer lock" id="lock" tabindex="0" aria-label="Lock screen. Swipe up or press Enter to unlock">
+          <div class="lk-carrier" id="lkCarrier">UHS Mobile</div>
+          <div class="lk-clock" aria-hidden="true"><b id="lkH">12</b><b id="lkM">00</b></div>
+          <div class="lk-date" id="lkDate">Sunday, 20 December</div>
+          <div class="lk-notes" id="lkNotes"></div>
+          <div class="lk-bottom">
+            <button class="lk-sc" id="lkTorch" aria-label="Flashlight"></button>
+            <div class="lk-fp">
+              <button class="fp" id="lkFp" aria-label="Fingerprint sensor: touch and hold to unlock"></button>
+              <span id="lkHint">Swipe up to open</span>
+            </div>
+            <button class="lk-sc" id="lkDnd" aria-label="Do not disturb"></button>
+          </div>
+          <div class="bouncer" id="bouncer" aria-label="Enter PIN">
+            <div class="bn-lock" id="bnLock"></div>
+            <div class="bn-title" id="bnTitle">Enter PIN</div>
+            <div class="bn-dots" id="bnDots"></div>
+            <div class="bn-msg" id="bnMsg"></div>
+            <div class="bn-keys" id="bnKeys"></div>
+          </div>
+        </div>
+
+        <div class="layer home" id="home">
+          <div class="glance"><b id="hDate">Sunday, Dec 20</b><span id="hGlance"></span></div>
+          <div class="hclock" aria-hidden="true"><span id="hH">12</span><span id="hM">00</span></div>
+          <button class="sysw" id="sysw" aria-label="System status. Opens Task Manager"></button>
+          <div class="h-space"></div>
+          <div class="grid" id="grid"></div>
+          <div class="dock" id="dock"></div>
+          <button class="hsearch" id="hsearch" aria-label="Search apps and files"><span class="hs-logo" id="hsLogo"></span><span class="hs-t">Search apps and files</span><span class="hs-i" id="hsApps"></span></button>
+        </div>
+
+        <div class="layer drawer" id="drawer">
+          <div class="dr-handle" aria-hidden="true"></div>
+          <label class="dr-search"><span id="drSearchIcon"></span><input id="drQ" type="search" placeholder="Search apps and files" autocomplete="off" spellcheck="false" aria-label="Search apps and files"></label>
+          <div class="dr-body" id="drBody"></div>
+        </div>
+
+        <div class="layer apps" id="apps"></div>
+
+        <div class="layer recents" id="recents">
+          <div class="rc-list" id="rcList"></div>
+          <div class="rc-actions"><button class="pill" id="rcClear">Clear all</button></div>
+        </div>
+
+        <div class="shade" id="shade">
+          <div class="qs-panel" id="qsPanel">
+            <div class="qs-head"><b id="shTime">12:00</b><span id="shDate"></span><span class="grow"></span><button class="icb" id="shSettings" aria-label="Open Settings"></button><button class="icb" id="shPower" aria-label="Power menu"></button></div>
+            <label class="bright"><span id="brIcon"></span><input type="range" id="shBright" min="15" max="100" aria-label="Brightness"></label>
+            <div class="qs" id="qs"></div>
+            <div class="qs-handle" aria-hidden="true"></div>
+          </div>
+          <div class="sh-notes" id="shNotes"></div>
+        </div>
+
+        <div class="hun" id="hun" role="status" aria-live="polite"></div>
+        <nav class="navbar" id="navbar" aria-label="System navigation">
+          <button data-nav="back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M16 4.5L7.5 12 16 19.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
+          <button data-nav="home" aria-label="Home"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+          <button data-nav="recents" aria-label="Recent apps"><svg viewBox="0 0 24 24"><rect x="5.5" y="5.5" width="13" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+        </nav>
+        <div class="gbar" id="gbar" role="button" tabindex="0" aria-label="Home. Swipe up for home, swipe up and hold for recent apps"><i></i></div>
+        <div class="backarrow" id="backArrow" aria-hidden="true"></div>
+        <div class="toasts" id="toasts" aria-live="polite"></div>
+        <div class="dlg-layer" id="dlg"></div>
+        <div class="aod" id="aod"><div class="aod-clock" id="aodClock">12:00</div><div class="aod-date" id="aodDate"></div><div class="aod-notes" id="aodNotes"></div><div class="aod-fp" id="aodFp"></div></div>
+        <div class="off" id="off"><pre id="offLog"></pre><p id="offHint">Press the power button to turn on</p></div>
+        <div class="panic" id="panic"></div>
+        <div class="dim" id="dim" aria-hidden="true"></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script src="js/kernel/core.js"></script>
+<script src="js/kernel/memory.js"></script>
+<script src="js/kernel/process.js"></script>
+<script src="js/kernel/scheduler.js"></script>
+<script src="js/kernel/fs.js"></script>
+<script src="js/kernel/pm.js"></script>
+<script src="js/kernel/sync.js"></script>
+<script src="js/kernel/deadlock.js"></script>
+<script src="js/kernel/disk.js"></script>
+<script src="js/ui/theme.js"></script>
+<script src="js/ui/shell.js"></script>
+<script src="js/apps/taskmgr.js"></script>
+<script src="js/apps/schedlab.js"></script>
+<script src="js/apps/memlab.js"></script>
+<script src="js/apps/files.js"></script>
+<script src="js/apps/notes.js"></script>
+<script src="js/apps/terminal.js"></script>
+<script src="js/apps/synclab.js"></script>
+<script src="js/apps/deadlock.js"></script>
+<script src="js/apps/disklab.js"></script>
+<script src="js/apps/clock.js"></script>
+<script src="js/apps/store.js"></script>
+<script src="js/apps/camera.js"></script>
+<script src="js/apps/photos.js"></script>
+<script src="js/apps/video.js"></script>
+<script src="js/apps/music.js"></script>
+<script src="js/apps/sketch.js"></script>
+<script src="js/apps/coil.js"></script>
+<script src="js/apps/tictactoe.js"></script>
+<script src="js/apps/calendar.js"></script>
+<script src="js/apps/settings.js"></script>
+<script src="js/apps/calculator.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
