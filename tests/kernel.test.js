@@ -3,7 +3,7 @@
 const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
-const root = path.resolve(process.argv[2] || path.join(__dirname, '..'));
+const root = path.resolve(process.argv[2] || path.join(__dirname, '..', 'app'));
 const store = {};
 const ctx = { console, Math, Date, JSON, setInterval: () => 0, clearInterval: () => {}, localStorage: { getItem: k => store[k] || null, setItem: (k, v) => { store[k] = v; } } };
 ctx.window = ctx;

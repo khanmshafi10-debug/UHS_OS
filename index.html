@@ -2,171 +2,227 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>UHS OS</title>
-<meta name="claude:search" content="UHS OS is an Android-style phone operating system that runs in the browser, built as an operating systems course project. It looks like a modern Material You phone with gesture navigation, quick settings, an app drawer, a lock screen with PIN, wallpapers with matching colours and a Settings app, and every app runs as a process on a simulated kernel with a CPU scheduler, paging memory, a file system and interrupts. Labs show CPU scheduling Gantt charts, page replacement, Banker's algorithm, semaphores, dining philosophers and disk scheduling. Similar to an OS simulator or an Android phone mock-up.">
-<meta name="theme-color" content="#062b30">
-<meta name="description" content="UHS OS: an Android-style operating system simulator for learning OS concepts.">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UHS OS · Android-style operating system project</title>
+<meta name="description" content="UHS OS: an Android-style phone operating system with its own kernel, built as an Operating Systems course project. Try it live, and download the project, report and presentation.">
+<meta name="theme-color" content="#0B2A2E">
+<meta property="og:title" content="UHS OS · Android-style operating system project">
+<meta property="og:description" content="A phone OS with its own kernel: processes, CPU scheduling, paging, a file system and 21 apps. Try it live and download the project.">
+<meta property="og:image" content="docs/screenshots/03-home.jpg">
+<link rel="icon" href="app/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Roboto+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="css/os.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="site/site.css">
 </head>
 <body>
-<main class="stage">
-  <section class="intro" aria-label="About UHS OS">
-    <div class="brand" id="brandLogo"></div>
-    <h1>UHS OS</h1>
-    <p class="lede">An Android-style operating system with its own kernel. Every app is a real process: the scheduler shares the CPU between them, the memory manager pages them in and out, and your files live on a virtual disk.</p>
-    <ul class="howto">
-      <li><b>Home</b> swipe up from the bar at the bottom (or tap it)</li>
-      <li><b>Recent apps</b> swipe up and hold</li>
-      <li><b>Back</b> swipe in from the left or right edge, or press Esc</li>
-      <li><b>Quick settings</b> pull down from the top</li>
-      <li><b>Screen off</b> the button on the side of the phone</li>
-    </ul>
-    <div class="concepts">
-      <button data-open="taskmgr"><b>Processes and interrupts</b><span>Task Manager</span></button>
-      <button data-open="schedlab"><b>CPU scheduling</b><span>Scheduler lab</span></button>
-      <button data-open="memlab"><b>Memory and paging</b><span>Memory lab</span></button>
-      <button data-open="files"><b>File system</b><span>Files</span></button>
-      <button data-open="sync"><b>Synchronization</b><span>Sync lab</span></button>
-      <button data-open="deadlock"><b>Deadlock avoidance</b><span>Banker's lab</span></button>
-      <button data-open="disk"><b>Disk scheduling</b><span>Disk lab</span></button>
-      <button data-open="terminal"><b>System calls and shell</b><span>Terminal</span></button>
+
+<header class="nav" id="top">
+  <a class="brand" href="#top" aria-label="UHS OS home"><img src="app/icon.svg" alt="" width="34" height="34"><span>UHS OS</span></a>
+  <nav aria-label="Sections">
+    <a href="#parts">Project</a>
+    <a href="#demo">Live demo</a>
+    <a href="#concepts">OS concepts</a>
+    <a href="#screens">Screens</a>
+    <a href="#downloads">Downloads</a>
+  </nav>
+  <a class="btn small" href="app/">Open UHS OS</a>
+</header>
+
+<main>
+  <section class="hero dark">
+    <div class="wrap hero-grid">
+      <div class="hero-text">
+        <p class="eyebrow">Operating Systems project · Android OS</p>
+        <h1>UHS OS</h1>
+        <p class="lead">An Android-style phone operating system with its own kernel. Every app is a real process that is scheduled, paged into memory and protected, and you can watch it happen.</p>
+        <div class="actions">
+          <a class="btn" href="app/">Try it live</a>
+          <a class="btn ghost" href="https://github.com/khanmshafi10-debug/UHS_OS/archive/refs/heads/main.zip" download>Download project (.zip)</a>
+        </div>
+        <p class="hint">Runs in any browser, on a computer or a phone. Nothing to install.</p>
+      </div>
+      <div class="hero-phones" aria-hidden="true">
+        <img class="phone back" src="docs/screenshots/02-lock.jpg" alt="" width="424" height="917">
+        <img class="phone front" src="docs/screenshots/03-home.jpg" alt="" width="424" height="917">
+      </div>
     </div>
   </section>
 
-  <div class="device" id="device">
-    <button class="hw power" id="hwPower" aria-label="Power button: screen off or on"></button>
-    <span class="hw vol" aria-hidden="true"></span>
-    <div class="bezel">
-      <div class="screen" id="screen" data-mode="off" data-nav="gesture" data-scheme="light">
-        <div class="wall" id="wall"></div>
-        <div class="cam" aria-hidden="true"></div>
+  <section class="stats" aria-label="Project in numbers">
+    <div class="wrap stat-row">
+      <div><b>21</b><span>apps, each a real process</span></div>
+      <div><b>4 GB</b><span>RAM, with up to 4 GB of swap</span></div>
+      <div><b>19</b><span>system calls</span></div>
+      <div><b>46</b><span>Terminal commands</span></div>
+      <div><b>63/63</b><span>kernel tests passing</span></div>
+    </div>
+  </section>
 
-        <header class="status" id="status">
-          <span class="sb-l"><span class="sb-time" id="sbTime">12:00</span><span class="sb-notes" id="sbNotes"></span><span class="sb-cpu" id="sbCpu"></span></span>
-          <span class="sb-r" id="sbIcons"></span>
-        </header>
-
-        <div class="layer boot" id="boot">
-          <div class="boot-logo" id="bootLogo"></div>
-          <div class="boot-name">UHS OS</div>
-          <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-          <pre class="boot-log" id="bootLog"></pre>
-          <div class="boot-foot">Powered by uhs-kernel</div>
-        </div>
-
-        <div class="layer lock" id="lock" tabindex="0" aria-label="Lock screen. Swipe up or press Enter to unlock">
-          <div class="lk-carrier" id="lkCarrier">UHS Mobile</div>
-          <div class="lk-clock" aria-hidden="true"><b id="lkH">12</b><b id="lkM">00</b></div>
-          <div class="lk-date" id="lkDate">Sunday, 20 December</div>
-          <div class="lk-notes" id="lkNotes"></div>
-          <div class="lk-bottom">
-            <button class="lk-sc" id="lkTorch" aria-label="Flashlight"></button>
-            <div class="lk-fp">
-              <button class="fp" id="lkFp" aria-label="Fingerprint sensor: touch and hold to unlock"></button>
-              <span id="lkHint">Swipe up to open</span>
-            </div>
-            <button class="lk-sc" id="lkDnd" aria-label="Do not disturb"></button>
+  <section class="parts" id="parts">
+    <div class="wrap">
+      <p class="eyebrow">The project</p>
+      <h2>Three parts, one working phone</h2>
+      <p class="lead narrow">We split Android into three topics. Each of us studied one, then built it into the UHS OS kernel, so every idea can be seen running instead of only read about.</p>
+      <div class="part-list">
+        <article class="part" style="--accent:#127F79">
+          <div class="part-text">
+            <p class="tag">Part 1 · 243582</p>
+            <h3>Muhammad Hassaan</h3>
+            <p class="topic">Android system architecture and the Linux kernel</p>
+            <ul>
+              <li>Layers from the kernel up to the apps, the same way Android stacks them</li>
+              <li>Boot sequence: kernel, mount the file system, start init and the system services</li>
+              <li>19 system calls and interrupts for the timer, disk, keyboard and touch</li>
+              <li>A file system with inodes, blocks, permissions and <code>/proc</code></li>
+            </ul>
           </div>
-          <div class="bouncer" id="bouncer" aria-label="Enter PIN">
-            <div class="bn-lock" id="bnLock"></div>
-            <div class="bn-title" id="bnTitle">Enter PIN</div>
-            <div class="bn-dots" id="bnDots"></div>
-            <div class="bn-msg" id="bnMsg"></div>
-            <div class="bn-keys" id="bnKeys"></div>
+          <img src="docs/screenshots/sheet-part1-kernel.jpg" alt="UHS OS boot screen, home screen and Terminal" loading="lazy" width="1464" height="1069">
+        </article>
+        <article class="part" style="--accent:#3D4FA8">
+          <div class="part-text">
+            <p class="tag">Part 2 · 243588</p>
+            <h3>Muhammad Shafi</h3>
+            <p class="topic">Process management and CPU scheduling in Android</p>
+            <ul>
+              <li>Every app is a process with a PCB: ready, running, waiting and zombie states</li>
+              <li>A live scheduler: Round Robin, FCFS, SJF with burst prediction, and Priority with aging</li>
+              <li>Scheduler lab with Gantt charts and waiting and turnaround times</li>
+              <li>Signals, force stop, recent apps and the app lifecycle</li>
+            </ul>
           </div>
-        </div>
-
-        <div class="layer home" id="home">
-          <div class="glance"><b id="hDate">Sunday, Dec 20</b><span id="hGlance"></span></div>
-          <div class="hclock" aria-hidden="true"><span id="hH">12</span><span id="hM">00</span></div>
-          <button class="sysw" id="sysw" aria-label="System status. Opens Task Manager"></button>
-          <div class="h-space"></div>
-          <div class="grid" id="grid"></div>
-          <div class="dock" id="dock"></div>
-          <button class="hsearch" id="hsearch" aria-label="Search apps and files"><span class="hs-logo" id="hsLogo"></span><span class="hs-t">Search apps and files</span><span class="hs-i" id="hsApps"></span></button>
-        </div>
-
-        <div class="layer drawer" id="drawer">
-          <div class="dr-handle" aria-hidden="true"></div>
-          <label class="dr-search"><span id="drSearchIcon"></span><input id="drQ" type="search" placeholder="Search apps and files" autocomplete="off" spellcheck="false" aria-label="Search apps and files"></label>
-          <div class="dr-body" id="drBody"></div>
-        </div>
-
-        <div class="layer apps" id="apps"></div>
-
-        <div class="layer recents" id="recents">
-          <div class="rc-list" id="rcList"></div>
-          <div class="rc-actions"><button class="pill" id="rcClear">Clear all</button></div>
-        </div>
-
-        <div class="shade" id="shade">
-          <div class="qs-panel" id="qsPanel">
-            <div class="qs-head"><b id="shTime">12:00</b><span id="shDate"></span><span class="grow"></span><button class="icb" id="shSettings" aria-label="Open Settings"></button><button class="icb" id="shPower" aria-label="Power menu"></button></div>
-            <label class="bright"><span id="brIcon"></span><input type="range" id="shBright" min="15" max="100" aria-label="Brightness"></label>
-            <div class="qs" id="qs"></div>
-            <div class="qs-handle" aria-hidden="true"></div>
+          <img src="docs/screenshots/sheet-part2-processes.jpg" alt="Task Manager, Scheduler lab and Recent apps" loading="lazy" width="1464" height="1069">
+        </article>
+        <article class="part" style="--accent:#B4532E">
+          <div class="part-text">
+            <p class="tag">Part 3 · 243604</p>
+            <h3>Muhammad Usman</h3>
+            <p class="topic">Memory management in Android</p>
+            <ul>
+              <li>Paging: 128 frames of 32 MB make 4 GB of RAM, with a page table per process</li>
+              <li>Swap (memory extension), demand paging and page faults</li>
+              <li>Low memory: kswapd moves pages out, then the out-of-memory killer steps in</li>
+              <li>Page replacement lab: FIFO, LRU, Optimal and Clock</li>
+            </ul>
           </div>
-          <div class="sh-notes" id="shNotes"></div>
-        </div>
-
-        <div class="hun" id="hun" role="status" aria-live="polite"></div>
-        <nav class="navbar" id="navbar" aria-label="System navigation">
-          <button data-nav="back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M16 4.5L7.5 12 16 19.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
-          <button data-nav="home" aria-label="Home"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
-          <button data-nav="recents" aria-label="Recent apps"><svg viewBox="0 0 24 24"><rect x="5.5" y="5.5" width="13" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
-        </nav>
-        <div class="gbar" id="gbar" role="button" tabindex="0" aria-label="Home. Swipe up for home, swipe up and hold for recent apps"><i></i></div>
-        <div class="backarrow" id="backArrow" aria-hidden="true"></div>
-        <div class="toasts" id="toasts" aria-live="polite"></div>
-        <div class="dlg-layer" id="dlg"></div>
-        <div class="aod" id="aod"><div class="aod-clock" id="aodClock">12:00</div><div class="aod-date" id="aodDate"></div><div class="aod-notes" id="aodNotes"></div><div class="aod-fp" id="aodFp"></div></div>
-        <div class="off" id="off"><pre id="offLog"></pre><p id="offHint">Press the power button to turn on</p></div>
-        <div class="panic" id="panic"></div>
-        <div class="dim" id="dim" aria-hidden="true"></div>
+          <img src="docs/screenshots/sheet-part3-memory.jpg" alt="Live memory map and page replacement lab" loading="lazy" width="992" height="1069">
+        </article>
       </div>
     </div>
-  </div>
+  </section>
+
+  <section class="demo" id="demo">
+    <div class="wrap demo-grid">
+      <div>
+        <p class="eyebrow">Live demo</p>
+        <h2>Use it right here</h2>
+        <p class="lead">This is the real UHS OS running in the page. Swipe up to unlock, then try:</p>
+        <ol class="tries">
+          <li><b>Task Manager</b>: tap a process to see its PCB and page table.</li>
+          <li><b>Store</b>: install Coil. The download is its own process.</li>
+          <li><b>Terminal</b>: <code>ps</code>, <code>free</code>, <code>pm available</code>, <code>cat /proc/meminfo</code>.</li>
+          <li><b>Settings → Memory</b>: RAM in use and the swap size.</li>
+          <li>Pull down from the top for quick settings.</li>
+        </ol>
+        <a class="btn" href="app/">Open full screen</a>
+      </div>
+      <div class="live">
+        <div class="live-frame" id="liveFrame">
+          <button class="live-start" id="liveStart" type="button"><img src="docs/screenshots/01-boot.jpg" alt=""><span>Tap to start UHS OS</span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="concepts" id="concepts">
+    <div class="wrap">
+      <p class="eyebrow">OS concepts</p>
+      <h2>Every topic in the course, working</h2>
+      <div class="cgrid">
+        <div><h3>Processes</h3><p>PCB, states, parent and child, init as PID 1, zombies reaped.</p><span>Task Manager</span></div>
+        <div><h3>CPU scheduling</h3><p>RR, FCFS, SJF, SRTF, Priority. Change the policy while apps run.</p><span>Scheduler lab · Developer options</span></div>
+        <div><h3>Memory</h3><p>Paging, swap, page faults, the OOM killer, page replacement.</p><span>Memory lab · Settings → Memory</span></div>
+        <div><h3>File system</h3><p>Inodes, directories, block allocation, free-space bitmap.</p><span>Files · Terminal</span></div>
+        <div><h3>Protection</h3><p>rwx permissions, root and user, sudo, PIN lock with lockout.</p><span>Terminal · Security</span></div>
+        <div><h3>System calls</h3><p>Apps reach the kernel only through 19 system calls.</p><span>Task Manager · <code>syscalls</code></span></div>
+        <div><h3>Interrupts</h3><p>Timer, disk, keyboard and touch interrupts, counted live.</p><span>Task Manager → Interrupts</span></div>
+        <div><h3>Synchronization</h3><p>Semaphores, producer and consumer, dining philosophers.</p><span>Sync lab</span></div>
+        <div><h3>Deadlock</h3><p>The four conditions, prevention by ordering, Banker's algorithm.</p><span>Banker's lab · <code>banker</code></span></div>
+        <div><h3>Disk scheduling</h3><p>FCFS, SSTF, SCAN, C-SCAN, LOOK and C-LOOK.</p><span>Disk lab</span></div>
+        <div><h3>Packages</h3><p>Install and uninstall apps, runtime permissions.</p><span>Store · <code>pm</code></span></div>
+        <div><h3>Power</h3><p>Boot, shutdown, kernel panic, battery saver.</p><span>Quick settings · Developer options</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="screens dark" id="screens">
+    <div class="wrap">
+      <p class="eyebrow">Screens</p>
+      <h2>A modern Android look</h2>
+      <p class="lead narrow">Material You colours that follow the wallpaper, gesture navigation, a lock screen with fingerprint and PIN, and quick settings.</p>
+    </div>
+    <div class="strip" tabindex="0" aria-label="Screenshots, scroll sideways">
+      <figure><img src="docs/screenshots/01-boot.jpg" alt="" loading="lazy"><figcaption>Boot</figcaption></figure>
+      <figure><img src="docs/screenshots/02-lock.jpg" alt="" loading="lazy"><figcaption>Lock screen</figcaption></figure>
+      <figure><img src="docs/screenshots/03-home.jpg" alt="" loading="lazy"><figcaption>Home</figcaption></figure>
+      <figure><img src="docs/screenshots/04-quick-settings.jpg" alt="" loading="lazy"><figcaption>Quick settings</figcaption></figure>
+      <figure><img src="docs/screenshots/05-task-manager.jpg" alt="" loading="lazy"><figcaption>Task Manager</figcaption></figure>
+      <figure><img src="docs/screenshots/06-scheduler-lab.jpg" alt="" loading="lazy"><figcaption>Scheduler lab</figcaption></figure>
+      <figure><img src="docs/screenshots/07-memory-live.jpg" alt="" loading="lazy"><figcaption>Live memory</figcaption></figure>
+      <figure><img src="docs/screenshots/08-page-replacement.jpg" alt="" loading="lazy"><figcaption>Page replacement</figcaption></figure>
+      <figure><img src="docs/screenshots/09-philosophers.jpg" alt="" loading="lazy"><figcaption>Dining philosophers</figcaption></figure>
+      <figure><img src="docs/screenshots/10-terminal.jpg" alt="" loading="lazy"><figcaption>Terminal</figcaption></figure>
+      <figure><img src="docs/screenshots/11-bankers.jpg" alt="" loading="lazy"><figcaption>Banker's algorithm</figcaption></figure>
+      <figure><img src="docs/screenshots/12-settings.jpg" alt="" loading="lazy"><figcaption>Settings</figcaption></figure>
+      <figure><img src="docs/screenshots/13-store.jpg" alt="" loading="lazy"><figcaption>Store</figcaption></figure>
+      <figure><img src="docs/screenshots/14-recents.jpg" alt="" loading="lazy"><figcaption>Recent apps</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="downloads" id="downloads">
+    <div class="wrap">
+      <p class="eyebrow">Downloads</p>
+      <h2>Everything in the project</h2>
+      <div class="dl-main">
+        <div>
+          <h3>The whole project</h3>
+          <p>UHS OS source code, tests, the report, the presentation and all screenshots in one ZIP file.</p>
+        </div>
+        <a class="btn" href="https://github.com/khanmshafi10-debug/UHS_OS/archive/refs/heads/main.zip" download>Download .zip</a>
+      </div>
+      <div class="dl-grid">
+        <a class="dl" href="docs/report/UHS-OS-Report.pdf" download><span class="ext pdf">PDF</span><b>Project report</b><small>22 pages · 1.2 MB</small></a>
+        <a class="dl" href="docs/report/UHS-OS-Report.docx" download><span class="ext doc">DOCX</span><b>Project report (Word)</b><small>Editable · 0.9 MB</small></a>
+        <a class="dl" href="docs/presentation/UHS-OS-Presentation.pptx" download><span class="ext ppt">PPTX</span><b>Presentation</b><small>20 slides with speaker notes · 4.7 MB</small></a>
+        <a class="dl" href="docs/presentation/UHS-OS-Presentation.pdf" download><span class="ext pdf">PDF</span><b>Presentation (PDF)</b><small>20 slides · 1.8 MB</small></a>
+        <a class="dl" href="https://github.com/khanmshafi10-debug/UHS_OS"><span class="ext git">CODE</span><b>Source on GitHub</b><small>Browse the code and the documentation</small></a>
+        <a class="dl" href="https://github.com/khanmshafi10-debug/UHS_OS#readme"><span class="ext doc">DOCS</span><b>Documentation</b><small>How to run it, every app, architecture, tests</small></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="run">
+    <div class="wrap">
+      <p class="eyebrow">Run it yourself</p>
+      <h2>Three ways to run UHS OS</h2>
+      <div class="steps">
+        <div><b>1</b><h3>In the browser</h3><p>Press <a href="app/">Try it live</a>. On a phone, choose <i>Add to Home screen</i> and it opens full screen and works offline.</p></div>
+        <div><b>2</b><h3>From the ZIP</h3><p>Download and unzip the project, then open <code>app/index.html</code> in Chrome, Edge or Firefox.</p></div>
+        <div><b>3</b><h3>Run the tests</h3><p>With Node.js installed, run <code>node tests/kernel.test.js</code>. All 63 kernel checks pass.</p></div>
+      </div>
+      <p class="note">UHS OS is an OS simulator that runs in a browser, not a ROM for a real phone, so Android APK files and Google apps cannot run in it. A simulator lets every OS concept be seen and tested live, which is the point of the course.</p>
+    </div>
+  </section>
 </main>
 
-<script src="js/kernel/core.js"></script>
-<script src="js/kernel/memory.js"></script>
-<script src="js/kernel/process.js"></script>
-<script src="js/kernel/scheduler.js"></script>
-<script src="js/kernel/fs.js"></script>
-<script src="js/kernel/pm.js"></script>
-<script src="js/kernel/sync.js"></script>
-<script src="js/kernel/deadlock.js"></script>
-<script src="js/kernel/disk.js"></script>
-<script src="js/ui/theme.js"></script>
-<script src="js/ui/shell.js"></script>
-<script src="js/apps/taskmgr.js"></script>
-<script src="js/apps/schedlab.js"></script>
-<script src="js/apps/memlab.js"></script>
-<script src="js/apps/files.js"></script>
-<script src="js/apps/notes.js"></script>
-<script src="js/apps/terminal.js"></script>
-<script src="js/apps/synclab.js"></script>
-<script src="js/apps/deadlock.js"></script>
-<script src="js/apps/disklab.js"></script>
-<script src="js/apps/clock.js"></script>
-<script src="js/apps/store.js"></script>
-<script src="js/apps/camera.js"></script>
-<script src="js/apps/photos.js"></script>
-<script src="js/apps/video.js"></script>
-<script src="js/apps/music.js"></script>
-<script src="js/apps/sketch.js"></script>
-<script src="js/apps/coil.js"></script>
-<script src="js/apps/tictactoe.js"></script>
-<script src="js/apps/calendar.js"></script>
-<script src="js/apps/settings.js"></script>
-<script src="js/apps/calculator.js"></script>
-<script src="js/main.js"></script>
+<footer class="foot dark">
+  <div class="wrap foot-grid">
+    <div class="brand"><img src="app/icon.svg" alt="" width="30" height="30"><span>UHS OS</span></div>
+    <p>Operating Systems course project · Muhammad Hassaan (243582) · Muhammad Shafi (243588) · Muhammad Usman (243604)</p>
+    <a href="https://github.com/khanmshafi10-debug/UHS_OS">GitHub</a>
+  </div>
+</footer>
+
+<script src="site/site.js"></script>
 </body>
 </html>

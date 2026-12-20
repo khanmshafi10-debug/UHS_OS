@@ -14,6 +14,16 @@ It is plain HTML, CSS and JavaScript with no frameworks and no build step, so it
 
 > UHS OS is an OS *simulator* that runs inside a browser, not a ROM you flash onto a phone. A real Android build (AOSP or LineageOS) needs more than 200 GB of disk space, Linux and many hours of compiling. A simulator lets every OS concept be seen and tested live, which is the point of the course. For the same reason, real Android apps (APK files, Google apps, the Play Store) cannot run in it.
 
+## Live website
+
+**https://uhs-os.vercel.app**: the project website, with the live OS, the screenshots and every download.
+
+| Page | Link |
+|---|---|
+| Project website | https://uhs-os.vercel.app |
+| UHS OS itself (full screen) | https://uhs-os.vercel.app/app/ |
+| Download the whole project (.zip) | https://github.com/khanmshafi10-debug/UHS_OS/archive/refs/heads/main.zip |
+
 ## Project documents
 
 Everything for the submission is in the [`docs`](docs) folder:
@@ -31,9 +41,9 @@ Everything for the submission is in the [`docs`](docs) folder:
 
 | Way | Steps |
 |---|---|
-| Download | On GitHub press **Code → Download ZIP**, unzip it and open `index.html` in Chrome, Edge or Firefox. |
-| Local server (best for the demo) | In this folder run `npx serve` or `python -m http.server`, then open the address it prints. |
-| Online, on any phone | Turn on GitHub Pages for this repository (Settings → Pages → Deploy from branch `main`, folder `/ (root)`). Open the link on a phone and choose **Add to Home screen**: it opens full screen and works offline. |
+| Online | Open https://uhs-os.vercel.app/app/ on a computer or a phone. On a phone choose **Add to Home screen**. |
+| Download | Press **Download project** on the website (or **Code → Download ZIP** on GitHub), unzip it and open `app/index.html` in Chrome, Edge or Firefox. |
+| Local server (best for the demo) | In this folder run `npx serve` or `python -m http.server`, then open the address it prints: the website opens, and **Try it live** starts the OS. |
 | Tests | `node tests/kernel.test.js` (Node.js 16 or newer) |
 
 ### Using it like a phone
@@ -110,32 +120,32 @@ Everything for the submission is in the [`docs`](docs) folder:
 
 | Concept | Where to see it | Code |
 |---|---|---|
-| Boot sequence (bootloader, kernel, mount root, start init and services) | Boot animation log | `js/ui/shell.js` → `OS.boot` |
+| Boot sequence (bootloader, kernel, mount root, start init and services) | Boot animation log | `app/js/ui/shell.js` → `OS.boot` |
 | Shutdown sequence (SIGTERM to every process, sync disk, unmount) | Quick settings → power → Power off | `shell.js` → `OS.shutdown` |
-| Process, PCB, process table | Task Manager → tap a process | `js/kernel/process.js` |
+| Process, PCB, process table | Task Manager → tap a process | `app/js/kernel/process.js` |
 | Process states: ready, running, waiting, zombie | Task Manager state column | `process.js` |
 | Parent/child, `init` as PID 1, zombies reaped by init | PCB shows parent; finished jobs turn *zombie* then vanish | `process.js` → `P.exit` |
 | Live CPU scheduling: RR, FCFS, SJF, Priority | Quick settings tile, Developer options, or Terminal `sched rr 3` | `process.js` |
 | SJF burst prediction τ(n+1) = ½·t(n) + ½·τ(n), aging | PCB "Predicted burst τ" | `process.js` |
-| App lifecycle (foreground, background, pause) | Coil pauses when you leave it; Camera releases the camera | `js/apps/coil.js`, `camera.js` |
+| App lifecycle (foreground, background, pause) | Coil pauses when you leave it; Camera releases the camera | `app/js/apps/coil.js`, `camera.js` |
 | Killing a process (signals) | Recent apps, Settings → Apps → Force stop, Task Manager, `kill` | `process.js` → `P.kill` |
-| Scheduling algorithms and metrics (CT, TAT, WT, RT) | Scheduler lab | `js/kernel/scheduler.js` |
-| Interrupts | Task Manager → Interrupts | `js/kernel/core.js` |
+| Scheduling algorithms and metrics (CT, TAT, WT, RT) | Scheduler lab | `app/js/kernel/scheduler.js` |
+| Interrupts | Task Manager → Interrupts | `app/js/kernel/core.js` |
 | System calls | Task Manager → latest system calls; Terminal `syscalls` | `core.js` → `K.sys` |
-| Paging, frames, page tables | Memory lab → Live RAM; PCB page table | `js/kernel/memory.js` |
+| Paging, frames, page tables | Memory lab → Live RAM; PCB page table | `app/js/kernel/memory.js` |
 | Swapping (LRU victim, kswapd), demand paging, page faults | Start a memory hog; Settings → Memory | `memory.js` |
 | Out-of-memory killer | Start several memory hogs | `process.js` |
 | Page replacement: FIFO, LRU, Optimal, Clock; Belady's anomaly | Memory lab → Paging; Terminal `pagesim` | `memory.js` |
-| File system: inodes, directories, blocks, bitmap | Files; Terminal `stat`, `tree`, `df` | `js/kernel/fs.js` |
+| File system: inodes, directories, blocks, bitmap | Files; Terminal `stat`, `tree`, `df` | `app/js/kernel/fs.js` |
 | Protection: rwx permissions, root and user, `sudo` | `echo x > /etc/hostname` fails; `sudo` works | `fs.js`, `terminal.js` |
-| Package manager, runtime permissions | Store; Terminal `pm available`, `pm install coil`, `pm perms camera` | `js/kernel/pm.js` |
+| Package manager, runtime permissions | Store; Terminal `pm available`, `pm install coil`, `pm perms camera` | `app/js/kernel/pm.js` |
 | Authentication: PIN, fingerprint, brute-force lockout | Settings → Security | `shell.js` |
 | Virtual file system `/proc` | Terminal `cat /proc/meminfo` | `fs.js` |
 | IPC with pipes | Terminal `ps \| grep root \| wc -l` | `terminal.js` |
-| Semaphores, bounded buffer | Sync lab | `js/kernel/sync.js` |
+| Semaphores, bounded buffer | Sync lab | `app/js/kernel/sync.js` |
 | Deadlock and its prevention | Sync lab → Philosophers | `sync.js` |
-| Deadlock avoidance: Banker's algorithm | Banker's lab; Terminal `banker` | `js/kernel/deadlock.js` |
-| Disk scheduling | Disk lab | `js/kernel/disk.js` |
+| Deadlock avoidance: Banker's algorithm | Banker's lab; Terminal `banker` | `app/js/kernel/deadlock.js` |
+| Disk scheduling | Disk lab | `app/js/kernel/disk.js` |
 | Kernel panic | Developer options → Kernel panic demo (kills init) | `core.js` |
 | Power management | Battery saver halves the timer frequency; battery use by process | `shell.js` |
 
@@ -144,14 +154,14 @@ Everything for the submission is in the [`docs`](docs) folder:
 ## 4. Architecture
 
 ```
- ┌──────────────────────────── User interface (js/ui, js/apps) ────────────────────────────┐
+ ┌──────────────────────── User interface (app/js/ui, app/js/apps) ────────────────────────┐
  │ theme.js  icons, wallpapers, Material You colour themes                                  │
  │ shell.js  boot/shutdown, lock + PIN, home, drawer, windows, recents, quick settings,     │
  │           notifications, gestures, dialogs, status bar                                   │
  │ apps/     21 apps (Task Manager, labs, Files, Terminal, Store, Camera, games, ...)       │
  └──────────────┬──────────────────────────────────────────────────────────────────────────┘
                 │  K.sys('spawn' | 'kill' | 'read' | 'write' | 'pm_install' | ...)   ← system calls
- ┌──────────────▼──────────────────────────── Kernel (js/kernel) ──────────────────────────┐
+ ┌──────────────▼──────────────────────── Kernel (app/js/kernel) ──────────────────────────┐
  │ core.js     event bus, timer interrupt, interrupt counters, syscall table, dmesg, panic  │
  │ process.js  process table, PCB, scheduler (RR/FCFS/SJF/Priority), OOM killer             │
  │ memory.js   frames, page tables, swap, demand paging   + page-replacement algorithms     │
@@ -207,14 +217,16 @@ Every timer tick (`core.js`):
 ## 7. Files
 
 ```
-index.html               page, phone frame, system UI layout
-css/os.css               all styles (Material You, light and dark)
-js/kernel/               core, process, memory, fs, pm, scheduler, sync, deadlock, disk
-js/ui/theme.js           icons, UHS logo, wallpapers, Material You themes
-js/ui/shell.js           boot, lock, home, drawer, windows, recents, quick settings, gestures
-js/apps/*.js             the 21 apps
-js/main.js               start-up
-tests/kernel.test.js     63 automated kernel tests
-manifest.webmanifest, sw.js, icon*.png, icon.svg   install to home screen + offline
-docs/                    report, presentation, screenshots
+index.html, site/            the project website (home page, downloads)
+app/index.html               UHS OS: page, phone frame, system UI layout
+app/css/os.css               all styles (Material You, light and dark)
+app/js/kernel/               core, process, memory, fs, pm, scheduler, sync, deadlock, disk
+app/js/ui/theme.js           icons, UHS logo, wallpapers, Material You themes
+app/js/ui/shell.js           boot, lock, home, drawer, windows, recents, quick settings, gestures
+app/js/apps/*.js             the 21 apps
+app/js/main.js               start-up
+app/manifest.webmanifest, app/sw.js, app/icon*   install to home screen + offline
+tests/kernel.test.js         63 automated kernel tests
+docs/                        report, presentation, screenshots
+vercel.json                  website settings for Vercel
 ```
